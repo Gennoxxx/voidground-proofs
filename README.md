@@ -9,7 +9,7 @@ The paper is published first on Zenodo; this repository holds the machine-checke
 - `VacuumManifold.lean` — Lean 4 formalization (36 theorems, no `sorry`, no added axioms).
 - `lakefile.lean`, `lean-toolchain`, `lake-manifest.json` — reproducible build configuration.
 - `verify.sh` — verification helper.
-- `SHA256SUMS.txt` — integrity hashes for the proof file and the v4.23 paper files.
+- `SHA256SUMS.txt` — integrity hashes for the proof file and the v4.24 paper files.
 - `CITATION.cff` — citation metadata.
 - `LICENSE.md` — copyright and licence terms.
 
@@ -26,4 +26,4 @@ Researchers: Gemini (Google) and Zov, AI researchers under the Research Director
 
 ## Copyright
 
-© 2026 Marcos Genaro Mendoza Morales. Licensed under **CC BY-NC-SA 4.0** for education, academia, research, and other noncommercial use with attribution, indication of changes, and share-alike. Commercial or business use is reserved and requires prior written permission. No patent, trademark, trade-secret, software, device, method, future-application, or other intellectual-property rights are granted expressly or implicitly. See `LICENSE.md`.
+© 2026 Marcos Genaro Mendoza Morales. Licensed under **PolyForm Noncommercial 1.0.0 (code); paper CC BY-NC-SA 4.0** for education, academia, research, and other noncommercial use with attribution, indication of changes, and share-alike. Commercial or business use is reserved and requires prior written permission. No patent, trademark, trade-secret, software, device, method, future-application, or other intellectual-property rights are granted expressly or implicitly. See `LICENSE.md`.
