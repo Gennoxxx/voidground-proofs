@@ -18,7 +18,7 @@
   --------------
   Ninguna afirmación física o biológica (Casimir, sector 7D, conciencia).
   Esas son [MEASURED] / [HYPOTHESIS] en el paper y se deciden por los
-  tests E1–E12, no por Lean. El Axioma A entra como estructura de
+  tests E0–E12, no por Lean. La sección 9 formaliza solo el esqueleto finito de la ruta Poincaré: identificación de frontera mata invariantes de lazo cuando factorizan por el cociente; no prueba la conjetura de Poincaré ni geometrización. El Axioma A entra como estructura de
   hipótesis explícitas (sección 8): Lean prueba qué se sigue de él,
   no que sea verdadero del mundo.
 -/
@@ -282,5 +282,148 @@ theorem every_being_is_gamma (x : State Sector Boundary) (h : Being x) :
   cases x with
   | unbound s => exact absurd h (unbound_not_being s)
   | bounded s B => exact ⟨B, rfl⟩
+
+
+/-! ## 9. Poincaré route: loop readout, boundary identification, entropy order
+
+Finite/algebraic analogue only. This section does **not** prove the
+Poincaré conjecture, geometrisation, Ricci flow, or any statement about
+closed 3-manifolds. It formalises the exact logical skeleton used in the
+paper's derivation route:
+
+* a loop readout carries a holonomy/invariant;
+* boundary identification contracts the loop when the readout factors
+  through the identification quotient and the loop is identified with
+  the trivial loop;
+* simply connected *readout* means no loop retains a nontrivial
+  invariant after that identification;
+* a mode survives boundary identification exactly when it is constant
+  on identified points, hence descends to the quotient;
+* a strictly monotone entropy functional forbids return cycles, the
+  finite shadow of Perelman's monotone-entropy / no-collapse order.
+  It is not Perelman's W-functional and proves no κ-noncollapsing.
+-/
+
+/-- Boundary identification quotient: points related by `identify`
+    are read as one boundary unit. -/
+def BoundaryQuotient {α : Type} (identify : α → α → Prop) : Type :=
+  Quot identify
+
+/-- If boundary identification identifies every point with the base
+    point, every quotient readout point equals the base readout.
+    Finite quotient-contractibility shadow: no surviving point
+    invariant remains. -/
+theorem boundary_quotient_eq_base
+    {α : Type} {identify : α → α → Prop} (base : α)
+    (h : ∀ x : α, identify x base) (x : α) :
+    Quot.mk identify x = Quot.mk identify base :=
+  Quot.sound (h x)
+
+/-- Hence the fully identified boundary quotient is a subsingleton:
+    any two readouts coincide. -/
+theorem boundary_quotient_subsingleton
+    {α : Type} {identify : α → α → Prop} (base : α)
+    (h : ∀ x : α, identify x base) (x y : α) :
+    Quot.mk identify x = Quot.mk identify y := by
+  rw [boundary_quotient_eq_base base h x,
+      boundary_quotient_eq_base base h y]
+
+/-- A loop-readout system: loops, a distinguished trivial loop, and a
+    holonomy/invariant readout. No manifold structure is assumed. -/
+structure LoopReadout (Loop Invariant : Type) where
+  trivialLoop : Loop
+  holonomy : Loop → Invariant
+
+/-- Simply connected readout: every loop has the trivial holonomy.
+    This is the paper's readout criterion, not a definition of
+    π₁(M)=0 for a manifold M. -/
+def SimplyConnectedReadout {Loop Invariant : Type}
+    (R : LoopReadout Loop Invariant) : Prop :=
+  ∀ loop : Loop, R.holonomy loop = R.holonomy R.trivialLoop
+
+/-- **Boundary contraction criterion.** If holonomy factors through
+    boundary identification and every loop is identified with the
+    trivial loop, then no nontrivial loop invariant survives:
+    the readout is simply connected. -/
+theorem simplyConnectedReadout_of_boundary_contraction
+    {Loop Invariant Quotient : Type}
+    (R : LoopReadout Loop Invariant)
+    (identifyReadout : Loop → Quotient)
+    (descendedHolonomy : Quotient → Invariant)
+    (factors : ∀ loop : Loop,
+      R.holonomy loop = descendedHolonomy (identifyReadout loop))
+    (contracts : ∀ loop : Loop,
+      identifyReadout loop = identifyReadout R.trivialLoop) :
+    SimplyConnectedReadout R := by
+  intro loop
+  rw [factors loop, factors R.trivialLoop, contracts loop]
+
+/-- Contrapositive form used as a kill criterion: a surviving
+    nontrivial holonomy proves boundary identification did **not**
+    contract that loop to the trivial readout. -/
+theorem surviving_holonomy_not_contracted
+    {Loop Invariant Quotient : Type}
+    (R : LoopReadout Loop Invariant)
+    (identifyReadout : Loop → Quotient)
+    (descendedHolonomy : Quotient → Invariant)
+    (factors : ∀ loop : Loop,
+      R.holonomy loop = descendedHolonomy (identifyReadout loop))
+    {loop : Loop}
+    (survives : R.holonomy loop ≠ R.holonomy R.trivialLoop) :
+    identifyReadout loop ≠ identifyReadout R.trivialLoop := by
+  intro h
+  apply survives
+  rw [factors loop, factors R.trivialLoop, h]
+
+/-- A mode survives boundary identification when identified points
+    receive the same mode value: orientation/boundary compatibility. -/
+def ModeSurvives {α Mode : Type} (identify : α → α → Prop)
+    (mode : α → Mode) : Prop :=
+  ∀ x y : α, identify x y → mode x = mode y
+
+/-- Surviving modes descend to the boundary quotient. Modes that
+    disagree across an identification seam do not define a quotient
+    readout; in the paper's language they cancel at the seam. -/
+def descendedMode {α Mode : Type} {identify : α → α → Prop}
+    (mode : α → Mode) (h : ModeSurvives identify mode) :
+    BoundaryQuotient identify → Mode :=
+  Quot.lift mode h
+
+theorem descendedMode_mk {α Mode : Type} {identify : α → α → Prop}
+    (mode : α → Mode) (h : ModeSurvives identify mode) (x : α) :
+    descendedMode mode h (Quot.mk identify x) = mode x :=
+  rfl
+
+/-- Finite entropy-order shadow: an entropy functional strictly
+    increases along every admissible deformation step. -/
+def EntropyStrictlyMonotone {State : Type} (step : State → State → Prop)
+    (entropy : State → Nat) : Prop :=
+  ∀ x y : State, step x y → entropy x < entropy y
+
+/-- Strict entropy monotonicity forbids a two-step return cycle.
+    This is only the order-theoretic shadow of Perelman monotonicity:
+    no breather/return in the finite model. It does not prove
+    κ-noncollapsing, surgery, geometrisation, or Poincaré. -/
+theorem entropy_monotone_no_return
+    {State : Type} {step : State → State → Prop}
+    {entropy : State → Nat}
+    (hmono : EntropyStrictlyMonotone step entropy)
+    {x y : State} (hxy : step x y) : ¬ step y x := by
+  intro hyx
+  have h1 := hmono x y hxy
+  have h2 := hmono y x hyx
+  omega
+
+/-- Likewise, no admissible step is a self-loop under strict entropy
+    increase: deformation cannot return to the identical readout
+    while strictly gaining entropy. -/
+theorem entropy_monotone_no_self_step
+    {State : Type} {step : State → State → Prop}
+    {entropy : State → Nat}
+    (hmono : EntropyStrictlyMonotone step entropy)
+    (x : State) : ¬ step x x := by
+  intro hxx
+  have h := hmono x x hxx
+  omega
 
 end VacuumManifold

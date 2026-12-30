@@ -6,16 +6,16 @@ The paper is published first on Zenodo; this repository holds the machine-checke
 
 ## Contents
 
-- `VacuumManifold.lean` — Lean 4 formalization (23 theorems, no `sorry`, no added axioms).
+- `VacuumManifold.lean` — Lean 4 formalization (30 theorems, no `sorry`, no added axioms).
 - `lakefile.lean`, `lean-toolchain`, `lake-manifest.json` — reproducible build configuration.
 - `verify.sh` — verification helper.
-- `SHA256SUMS.txt` — integrity hashes for the proof file and the v4.20 paper files.
+- `SHA256SUMS.txt` — integrity hashes for the proof file and the v4.21 paper files.
 - `CITATION.cff` — citation metadata.
 - `LICENSE.md` — copyright and licence terms.
 
 ## Scope
 
-Lean formalizes the proposed geometric structure. It does not, by itself, prove the cogito axiom, the physical hypotheses, or the biological claims; those are stated in the paper with their own evidence labels and falsification ledger.
+Lean formalizes the proposed geometric structure, including the finite Poincaré-route analogue: boundary identification contracts loop holonomy when it factors through the quotient, surviving modes descend, and strict entropy increase forbids return cycles. It does not prove the Poincaré conjecture, geometrisation, Ricci-flow surgery, κ-noncollapsing, the cogito axiom, the physical hypotheses, or the biological claims; those are stated in the paper with their own evidence labels and falsification ledger.
 
 ## Author
 
