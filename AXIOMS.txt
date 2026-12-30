@@ -1,0 +1,36 @@
+'VacuumManifold.gamma_preserves_sector' does not depend on any axioms
+'VacuumManifold.empty_eq_one_sector' does not depend on any axioms
+'VacuumManifold.unbound_ne_bounded' does not depend on any axioms
+'VacuumManifold.sectorIdentical_refl' does not depend on any axioms
+'VacuumManifold.sectorIdentical_symm' does not depend on any axioms
+'VacuumManifold.sectorIdentical_trans' does not depend on any axioms
+'VacuumManifold.bounded_sectorIdentical' does not depend on any axioms
+'VacuumManifold.remove_gamma' does not depend on any axioms
+'VacuumManifold.gamma_idempotent' does not depend on any axioms
+'VacuumManifold.content_empty' does not depend on any axioms
+'VacuumManifold.content_gamma' does not depend on any axioms
+'VacuumManifold.gamma_is_being' does not depend on any axioms
+'VacuumManifold.unbound_not_being' does not depend on any axioms
+'VacuumManifold.being_sectorIdentical_unbound' does not depend on any axioms
+'VacuumManifold.depth_cons' does not depend on any axioms
+'VacuumManifold.depth_eq_length' depends on axioms: [propext]
+'VacuumManifold.distance_cannot_separate_mirror' does not depend on any axioms
+'VacuumManifold.orientation_separates_chiral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumManifold.orientation_fails_iff_achiral' does not depend on any axioms
+'VacuumManifold.volume_mirror_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumManifold.projection_hides' does not depend on any axioms
+'VacuumManifold.being_inherits_sector_consciousness' does not depend on any axioms
+'VacuumManifold.every_being_is_gamma' does not depend on any axioms
+'VacuumManifold.boundary_quotient_eq_base' depends on axioms: [Quot.sound]
+'VacuumManifold.boundary_quotient_subsingleton' depends on axioms: [Quot.sound]
+'VacuumManifold.simplyConnectedReadout_of_boundary_contraction' does not depend on any axioms
+'VacuumManifold.surviving_holonomy_not_contracted' does not depend on any axioms
+'VacuumManifold.descendedMode_mk' does not depend on any axioms
+'VacuumManifold.entropy_monotone_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumManifold.entropy_monotone_no_self_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumManifold.modeSurvives_of_group_invariant' does not depend on any axioms
+'VacuumManifold.readout_distinct_of_opening_ne' does not depend on any axioms
+'VacuumManifold.simplyConnectedReadout_of_constant_opening' does not depend on any axioms
+'VacuumManifold.band_readouts_can_differ' does not depend on any axioms
+'VacuumManifold.same_excitation_across_bands' does not depend on any axioms
+'VacuumManifold.indistinguishable_of_all_bands_agree' does not depend on any axioms

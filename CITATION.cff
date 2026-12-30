@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use these proof artifacts, please cite the author and the Zenodo paper record when available."
-title: "Voidground Proofs — Lean formalization for (∅) = 1: The Voidground Manifold"
+message: "If you use these proof artifacts, please cite the author and the Zenodo paper record."
+title: "Voidground Proofs — Lean formalization for (∅) = 1: The Voidground Manifold — One Geometry, Many Sciences"
 type: software
 authors:
   - family-names: "Mendoza Morales"
@@ -8,6 +8,7 @@ authors:
     affiliation: "Wayne Kapital — Independent Researcher, Puebla, Mexico"
     orcid: "https://orcid.org/0009-0009-1664-3864"
 repository-code: "https://github.com/Gennoxxx/voidground-proofs"
-license: CC-BY-NC-SA-4.0
-version: "4.23-proof-layer"
+doi: "10.5281/zenodo.25807271"
+license: PolyForm-Noncommercial-1.0.0
+version: "4.30"
 date-released: "2026-12-30"
