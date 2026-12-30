@@ -426,4 +426,31 @@ theorem entropy_monotone_no_self_step
   have h := hmono x x hxx
   omega
 
+/-- Finite group-quotient analogue: a mode invariant under every
+    group-action identification survives the quotient seams. -/
+theorem modeSurvives_of_group_invariant
+    {α Mode G : Type} (act : G → α → α) (mode : α → Mode)
+    (hinv : ∀ g x, mode (act g x) = mode x) :
+    ModeSurvives (fun x y => ∃ g, act g x = y) mode := by
+  intro x y h
+  obtain ⟨g, rfl⟩ := h
+  exact (hinv g x).symm
+
+/-- Entropy-opening distinction, finite shadow: if an opening
+    readout assigns different strata values to two units, the units
+    are readout-distinct. Contrapositive is the E13 wash kill. -/
+theorem readout_distinct_of_opening_ne
+    {Unit Strata : Type} (opening : Unit → Strata)
+    {a b : Unit} (h : opening a ≠ opening b) : a ≠ b := by
+  intro hab
+  apply h
+  rw [hab]
+
+/-- No surviving holonomy criterion, finite form: if opening
+    readout is constant on loops, readout is simply connected. -/
+theorem simplyConnectedReadout_of_constant_opening
+    {Loop Invariant : Type} (R : LoopReadout Loop Invariant)
+    (h : ∀ loop, R.holonomy loop = R.holonomy R.trivialLoop) :
+    SimplyConnectedReadout R := h
+
 end VacuumManifold

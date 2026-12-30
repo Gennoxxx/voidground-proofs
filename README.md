@@ -6,10 +6,10 @@ The paper is published first on Zenodo; this repository holds the machine-checke
 
 ## Contents
 
-- `VacuumManifold.lean` — Lean 4 formalization (30 theorems, no `sorry`, no added axioms).
+- `VacuumManifold.lean` — Lean 4 formalization (33 theorems, no `sorry`, no added axioms).
 - `lakefile.lean`, `lean-toolchain`, `lake-manifest.json` — reproducible build configuration.
 - `verify.sh` — verification helper.
-- `SHA256SUMS.txt` — integrity hashes for the proof file and the v4.21 paper files.
+- `SHA256SUMS.txt` — integrity hashes for the proof file and the v4.22 paper files.
 - `CITATION.cff` — citation metadata.
 - `LICENSE.md` — copyright and licence terms.
 
