@@ -1,0 +1,20 @@
+VacuumManifoldCore.lean:296:33: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+VacuumManifoldCore.lean:479:43: warning: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'VoidgroundCore.sectorQuotientEquiv' depends on axioms: [Quot.sound]
+'VoidgroundCore.gamma_comp' depends on axioms: [propext]
+'VoidgroundCore.gamma_fixed_iff' does not depend on any axioms
+'VoidgroundCore.cavityEnergy_double_length' does not depend on any axioms
+'VoidgroundCore.cavityEnergy_length_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoidgroundCore.orientation_separates_iff_chiral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VoidgroundCore.a1_gamma_preserves_consciousness' does not depend on any axioms
+'VoidgroundCore.a2_gamma_being_iff_maintained' does not depend on any axioms

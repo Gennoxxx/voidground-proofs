@@ -11,26 +11,31 @@ This repository holds the machine-checked formal layer and integrity hashes that
 
 ## Contents
 
-- `VacuumManifold.lean` — Lean 4 formalization (504 lines, 36 theorems, no Mathlib, no `sorry`, no author-added axioms). Its SHA-256 is printed in the paper and listed in `SHA256SUMS.txt`; the file is unchanged by metadata refreshes.
-- `AXIOMS.txt` — `#print axioms` output for all 36 theorems: 29 depend on no axioms; 7 depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
-- `lakefile.lean`, `lean-toolchain`, `lake-manifest.json` — reproducible build configuration (Lean 4.37.1).
-- `verify.sh` — verification helper: checksums for files present in this repository, then Lean kernel check.
-- `SHA256SUMS.txt` — integrity hash for `VacuumManifold.lean` (the only hashed artifact present in this repository; paper files live in the Zenodo record).
-- `CITATION.cff` — citation metadata.
-- `LICENSE.md` — copyright and licence terms.
+- `VacuumManifold.lean` — **printed artifact** accompanying paper v4.30 (504 lines, 36 theorems, no Mathlib, no `sorry`, no author-added axioms). SHA-256 `8cdf27b2bc3ea00a3d410d0429c8c37d5283b3673162419ae89d0fe7845c4ab6`, as printed in the paper. **This file is unchanged.**
+- `VacuumManifoldCore.lean` — **core v2, new artifact version** (528 lines, 46 theorems, Lean 4.37.1, no Mathlib, no `sorry`/`admit`/author axioms). SHA-256 `cff86d6f44acb930710cfa864bd0704b531854a04b13dda3340d162946817e0b`.
+- `AXIOMS.txt` — `#print axioms` for the printed artifact's 36 theorems.
+- `AXIOMS-CORE-V2.txt` — `#print axioms` for core v2's central theorems; none beyond Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- `lakefile.lean`, `lean-toolchain`, `lake-manifest.json` — reproducible build (Lean 4.37.1); `lake build` compiles both modules.
+- `verify.sh` — checksums, then Lean kernel check of both modules.
+- `SHA256SUMS.txt` — integrity hashes for both Lean artifacts.
+- `CITATION.cff`, `LICENSE.md` — citation and licence terms.
+
+## Correspondence note (printed artifact ↔ core v2)
+
+The paper prints the SHA-256 of `VacuumManifold.lean` (`8cdf27b2…c4ab6`). That file is preserved byte-for-byte; core v2 does **not** replace it silently and does not change the printed hash. Core v2 is a strengthened successor artifact added after an audit found the printed core largely definitional (20 definitional, 16 structural, 0 substantive theorems; three identity theorems returning their hypothesis).
+
+Core v2 removes all identity theorems, `content := False`, Being True/False constructors, the postulated ConfigSpace, and SpectrumBand decoration. It adds substantive results: quotient ≅ Sector as an explicit equivalence, Γ operator algebra over a boundary join-semilattice (composition, absorption, fixed points), finite 1D cavity mode-sum with exact length scaling and injectivity, and concrete integer chirality (det3 mirror sign, orientation separation iff det ≠ 0). A1–A3 enter as explicit labelled hypothesis structures; Lean proves their consequences, not their truth.
 
 ## Honest scope
 
-The Lean 4 artifact (504 lines, 36 theorems, no Mathlib) formalises only the definitional core: boundary formation Γ_B, sector identity as an equivalence relation, content emptiness, and finite analogues of quotient descent and entropy monotonicity. Most theorems hold by definition or by direct logical consequence of stated hypotheses; none proves a physical hypothesis, the cogito axiom, or any statement about manifolds. No axioms beyond Lean's standard ones are used (`#print axioms` output in `AXIOMS.txt`).
-
-It does not prove the Poincaré conjecture, geometrisation, Ricci-flow surgery, κ-noncollapsing, the cogito axiom, the physical hypotheses, or the biological claims; those are stated in the paper with their own evidence labels and falsification ledger.
+Neither artifact proves a physical hypothesis (H1–H5), the cogito axiom (A0), Poincaré/geometrisation, or any biological claim. The cavity is a finite toy model [MODEL] in cleared-denominator integer form, not Casimir physics. No axioms beyond Lean's standard ones are used in either file.
 
 ## Verify
 
 ```sh
 ./verify.sh
 # or
-lake build
+lake build && sha256sum -c SHA256SUMS.txt
 ```
 
 ## Author
@@ -38,8 +43,8 @@ lake build
 **Marcos Genaro Mendoza Morales**, Research Director, Wayne Kapital — Independent Researcher, Puebla, Mexico.
 ORCID: https://orcid.org/0009-0009-1664-3864 · GitHub: [@Gennoxxx](https://github.com/Gennoxxx) 😉
 
-Researchers: Gemini (Google) and Zov, AI researchers under the Research Director's direction. They are not human authors or copyright holders.
+Researchers: Gemini (Google) and Zov/zit, AI researchers under the Research Director's direction. They are not human authors or copyright holders.
 
 ## Copyright
 
-© 2026 Marcos Genaro Mendoza Morales. Code licensed under **PolyForm Noncommercial 1.0.0**; paper text **CC BY-NC-SA 4.0**, for education, academia, research, and other noncommercial use with attribution, indication of changes, and share-alike. Commercial or business use is reserved and requires prior written permission. No patent, trademark, trade-secret, software, device, method, future-application, or other intellectual-property rights are granted expressly or implicitly. See `LICENSE.md`.
+© 2026 Marcos Genaro Mendoza Morales. Code licensed under **PolyForm Noncommercial 1.0.0**; paper text **CC BY-NC-SA 4.0**. Commercial use reserved; see `LICENSE.md`.
