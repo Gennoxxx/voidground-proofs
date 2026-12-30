@@ -1,0 +1,3 @@
+b8adf199a8b2cfdff79036dffd2d8603ed1cddc86bdc7d28650b27595f59fbe3  VacuumManifold.lean
+3dfd6141658d72a3c958c316e3bdd14184d82600c1ca44a94fc94ccd17c3bbf3  2026-12-30_zero-one-vacuum-manifold_v4.18.md
+7ffe72f306441170ef86dfbdfed1c9e30fe558eb8a2ac0341f863dedcc543d6b  2026-12-30_zero-one-vacuum-manifold_v4.18.pdf
