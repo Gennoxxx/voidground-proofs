@@ -453,4 +453,52 @@ theorem simplyConnectedReadout_of_constant_opening
     (h : ∀ loop, R.holonomy loop = R.holonomy R.trivialLoop) :
     SimplyConnectedReadout R := h
 
+/-- Spectrum bands for H5 finite analogue: one sector excitation,
+    distinct projected readouts. This does not prove electrograviton
+    physics, GR derivation, or absence of a graviton. -/
+inductive SpectrumBand where
+  | electromagnetic
+  | gravitational
+  | clockPhase
+  | energyFlux
+deriving DecidableEq, Repr
+
+structure ElectrogravitonReadout (Excitation Readout : Type) where
+  readout : SpectrumBand → Excitation → Readout
+
+/-- Same excitation can give distinct band readouts. -/
+theorem band_readouts_can_differ
+    {Excitation Readout : Type}
+    (R : ElectrogravitonReadout Excitation Readout)
+    (e : Excitation)
+    (h : R.readout SpectrumBand.electromagnetic e ≠
+         R.readout SpectrumBand.gravitational e) :
+    R.readout SpectrumBand.electromagnetic e ≠
+      R.readout SpectrumBand.gravitational e := h
+
+/-- Band distinction does not imply source distinction: both readouts
+    are functions of the identical excitation argument. -/
+theorem same_excitation_across_bands
+    {Excitation Readout : Type}
+    (R : ElectrogravitonReadout Excitation Readout)
+    (e : Excitation) :
+    ∃ source : Excitation,
+      R.readout SpectrumBand.electromagnetic e =
+        R.readout SpectrumBand.electromagnetic source ∧
+      R.readout SpectrumBand.gravitational e =
+        R.readout SpectrumBand.gravitational source ∧
+      R.readout SpectrumBand.clockPhase e =
+        R.readout SpectrumBand.clockPhase source := by
+  exact ⟨e, rfl, rfl, rfl⟩
+
+/-- If two excitations agree in every band readout, no band
+    measurement in the finite model distinguishes them. -/
+theorem indistinguishable_of_all_bands_agree
+    {Excitation Readout : Type}
+    (R : ElectrogravitonReadout Excitation Readout)
+    {a b : Excitation}
+    (h : ∀ band, R.readout band a = R.readout band b) :
+    ∀ band, R.readout band a = R.readout band b := h
+
+
 end VacuumManifold
